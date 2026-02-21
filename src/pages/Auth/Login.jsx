@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { sanitizeInput } from '../../lib/security';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -12,11 +13,14 @@ export default function Login() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        const safeEmail = sanitizeInput(email.trim());
+
         try {
             setError('');
             setLoading(true);
-            await login(email, password);
-            navigate('/profile');
+            await login(safeEmail, password);
+            navigate('/');
         } catch (err) {
             setError('Error al iniciar sesión. Verifica tus credenciales.');
             console.error(err);
@@ -26,46 +30,51 @@ export default function Login() {
     };
 
     return (
-        <div className="flex justify-center items-center" style={{ minHeight: '80vh' }}>
-            <div className="card glass animate-fade-in" style={{ width: '100%', maxWidth: '400px' }}>
-                <div className="card-header text-center">
-                    <h2 className="card-title" style={{ fontSize: '1.5rem', color: 'var(--primary)' }}>Bienvenido a UniRuta</h2>
-                    <p className="text-muted mt-2">Inicia sesión para compartir tu viaje en UIDE</p>
+        <div className="flex justify-center items-center" style={{ minHeight: '80vh', padding: '2rem 1rem' }}>
+            <div className="card glass animate-fade-in" style={{ width: '100%', maxWidth: '420px', backgroundColor: 'var(--surface-color)' }}>
+                <div className="card-header text-center" style={{ padding: '2.5rem 2rem 1.5rem' }}>
+                    <h2 className="card-title" style={{ fontSize: '1.75rem', color: 'var(--primary)', fontWeight: '700' }}>Bienvenido a UniRuta</h2>
+                    <p className="mt-2" style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Inicia sesión para compartir tu viaje en UIDE</p>
                 </div>
-                <div className="card-body">
-                    {error && <div className="badge badge-danger w-full mb-4 text-center" style={{ display: 'block' }}>{error}</div>}
+                <div className="card-body" style={{ padding: '1.5rem 2rem 2.5rem' }}>
+                    {error && <div className="badge badge-danger w-full mb-4 text-center" style={{ display: 'block', padding: '0.5rem' }}>{error}</div>}
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
-                            <label className="input-label" htmlFor="email">Correo Institucional (UIDE)</label>
+                            <label className="input-label" htmlFor="email" style={{ color: 'var(--primary)', fontWeight: '600' }}>Correo Institucional (UIDE)</label>
                             <input
                                 id="email"
                                 type="email"
                                 required
-                                className="input-field"
+                                className="input-field-light"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                placeholder="estudiante@uide.edu.ec"
+                                placeholder="armelopa@uide.edu.ec"
                             />
                         </div>
                         <div className="input-group">
-                            <label className="input-label" htmlFor="password">Contraseña</label>
+                            <label className="input-label" htmlFor="password" style={{ color: 'var(--primary)', fontWeight: '600' }}>Contraseña</label>
                             <input
                                 id="password"
                                 type="password"
                                 required
-                                className="input-field"
+                                className="input-field-light"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                placeholder="••••••••"
+                                placeholder="•••••••••••••••••"
                             />
                         </div>
-                        <button disabled={loading} type="submit" className="btn btn-primary w-full mt-4">
-                            {loading ? 'Ingresando...' : 'Iniciar Sesión'}
+                        <button disabled={loading} type="submit" className="btn-campus mt-4" style={{ width: '100%' }}>
+                            {loading ? 'Iniciando...' : 'Entrar al Campus'}
                         </button>
                     </form>
-                    <div className="text-center mt-6">
-                        <span className="text-muted">¿No tienes cuenta? </span>
-                        <Link to="/register" style={{ fontWeight: '500' }}>Regístrate aquí</Link>
+
+                    <div className="mt-5">
+                        <Link to="/forgot-password" style={{ color: 'var(--secondary)', fontSize: '0.9rem', display: 'inline-block', marginBottom: '0.5rem' }}>
+                            ¿Olvidaste tu contraseña?
+                        </Link>
+                        <div style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>
+                            ¿No tienes cuenta? <Link to="/register" style={{ color: 'var(--secondary)', fontWeight: '600' }}>Regístrate aquí</Link>
+                        </div>
                     </div>
                 </div>
             </div>

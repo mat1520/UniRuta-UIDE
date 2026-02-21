@@ -30,6 +30,10 @@ export default function Navbar() {
                                 Admin Panel
                             </Link>
                         )}
+                        <Link to="/driver-board" className="btn btn-gold" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0.5rem 0.75rem', fontSize: '0.85rem' }}>
+                            <Car className="w-4 h-4" />
+                            Ofrecer Ruta
+                        </Link>
                         <Link to="/profile" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                             <User className="w-4 h-4" />
                             Perfil
